@@ -183,7 +183,11 @@
         },
         "y": {
           "grid": true,
-          "label": "Breaches reported"
+          "label": "Breaches reported",
+          "domain": [
+            0,
+            700
+          ]
         },
         "marks": [
           {
