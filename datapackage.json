@@ -171,7 +171,7 @@
     {
       "name": "hacking-share",
       "title": "Hacking now causes more than four in five US health data breaches, up from one in 25 in 2010",
-      "description": "Breaches of health records affecting 500 or more people reported to the US health department each year, by cause. Other causes are everything not labelled hacking: mostly theft, loss, unauthorised access and improper disposal. 2026 runs to 13 November.",
+      "description": "Breaches of health records affecting 500 or more people reported to the US health department each year from 2010, by cause. Other causes are everything not labelled hacking: mostly theft, loss, unauthorised access and improper disposal. 2026 runs to 13 November.",
       "resourceName": "by-year",
       "specType": "plot",
       "spec": {
@@ -239,6 +239,12 @@
             "dx": 4,
             "dy": -14,
             "fontSize": 13
+          }
+        ],
+        "filter": [
+          {
+            "field": "year",
+            "gte": 2010
           }
         ]
       }
