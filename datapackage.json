@@ -1,7 +1,7 @@
 {
   "name": "us-health-data-breaches",
   "title": "US Health Data Breaches",
-  "description": "Every breach of health records affecting 500 or more people reported to the US health department since 2009: 8,188 reports. Hacking caused 4% of reports in 2010 and more than 80% since 2023.",
+  "description": "Every breach of health records affecting 500 or more people that the US health department has published since 2009: 8,188 reports. Hacking caused 4% of reports in 2010 and more than 80% since 2023.",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -19,7 +19,7 @@
   "licenses": [
     {
       "name": "US-PD",
-      "title": "Published by the US Department of Health and Human Services, Office for Civil Rights, under section 13402(e)(4) of the HITECH Act; a work of the US federal government (17 U.S.C. 105) listing facts reported to it. No terms are stated on the portal.",
+      "title": "No licence or terms stated on the portal. Treated as public domain: compiled and published by the US Department of Health and Human Services, Office for Civil Rights, under section 13402(e)(4) of the HITECH Act, a work of the US federal government (17 U.S.C. 105) recording facts reported to it.",
       "path": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf"
     }
   ],
@@ -63,7 +63,7 @@
           {
             "name": "reports_other",
             "type": "integer",
-            "description": "All other reports: unauthorised access or disclosure, theft, loss, improper disposal, other."
+            "description": "All other reports: unauthorised access or disclosure, theft, loss, improper disposal, other, unknown or blank."
           },
           {
             "name": "hacking_share_pct",
@@ -73,7 +73,7 @@
           {
             "name": "individuals_affected",
             "type": "integer",
-            "description": "Sum of individuals affected across that year's reports, as reported. A person caught in several breaches is counted each time."
+            "description": "Sum of individuals affected across that year's reports, as reported (known counts only). A person caught in several breaches is counted each time."
           },
           {
             "name": "individuals_affected_hacking",
@@ -150,7 +150,7 @@
           {
             "name": "status",
             "type": "string",
-            "description": "under investigation (reported within the last 24 months and still open at the Office for Civil Rights) or archived (closed, or older).",
+            "description": "under investigation (listed on the portal's Under Investigation tab, mostly reports from the last 24 months) or archived (the Archive tab).",
             "constraints": {
               "enum": [
                 "under investigation",
@@ -161,7 +161,7 @@
           {
             "name": "description",
             "type": "string",
-            "description": "The Office for Civil Rights' summary of the breach and its resolution. Blank for most reports still under investigation."
+            "description": "The Office for Civil Rights' summary of the breach and its resolution. Blank where it has not written one (most reports still under investigation)."
           }
         ]
       }
@@ -171,7 +171,7 @@
     {
       "name": "hacking-share",
       "title": "Hacking now causes more than four in five US health data breaches, up from one in 25 in 2010",
-      "description": "Breaches of health records affecting 500 or more people reported to the US health department each year. Red: hacking or IT incident; grey: all other causes (theft, loss, unauthorised access, improper disposal). 2026 runs to 13 November.",
+      "description": "Breaches of health records affecting 500 or more people reported to the US health department each year, by cause. Other causes are everything not labelled hacking: mostly theft, loss, unauthorised access and improper disposal. 2026 runs to 13 November.",
       "resourceName": "by-year",
       "specType": "plot",
       "spec": {
@@ -179,18 +179,7 @@
         "marginLeft": 56,
         "x": {
           "label": null,
-          "tickFormat": "d",
-          "ticks": [
-            2010,
-            2012,
-            2014,
-            2016,
-            2018,
-            2020,
-            2022,
-            2024,
-            2026
-          ]
+          "tickFormat": "d"
         },
         "y": {
           "grid": true,
@@ -198,53 +187,57 @@
         },
         "marks": [
           {
-            "type": "barY",
-            "x": "year",
-            "y": "reports",
-            "fill": "#9ca3af"
-          },
-          {
-            "type": "barY",
-            "x": "year",
-            "y": "reports_hacking",
-            "fill": "#b91c1c"
-          },
-          {
             "type": "ruleY",
             "staticData": [
               0
             ]
           },
           {
+            "type": "line",
+            "x": "year",
+            "y": "reports_hacking",
+            "stroke": "#b91c1c"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "reports_other",
+            "stroke": "#6b7280"
+          },
+          {
             "type": "text",
             "staticData": [
               {
-                "year": 2010,
-                "v": 800,
+                "year": 2019,
+                "v": 314,
                 "label": "Hacking or IT incident"
               }
             ],
             "x": "year",
             "y": "v",
             "text": "label",
-            "fill": "#b91c1c",
-            "textAnchor": "start",
+            "stroke": "#b91c1c",
+            "textAnchor": "end",
+            "dx": -8,
+            "dy": -6,
             "fontSize": 13
           },
           {
             "type": "text",
             "staticData": [
               {
-                "year": 2010,
-                "v": 740,
+                "year": 2019,
+                "v": 197,
                 "label": "Other causes"
               }
             ],
             "x": "year",
             "y": "v",
             "text": "label",
-            "fill": "#6b7280",
+            "stroke": "#6b7280",
             "textAnchor": "start",
+            "dx": 4,
+            "dy": -14,
             "fontSize": 13
           }
         ]

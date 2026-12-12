@@ -23,7 +23,7 @@ for path, status in [("archive/archive.csv", "archived"), ("archive/under-invest
                 "breach_location": loc.strip(),
                 "business_associate_present": ba.strip(),
                 "status": status,
-                "description": " ".join(desc.split()),
+                "description": "" if desc.strip() == "\\N" else " ".join(desc.split()),
             })
 
 rows.sort(key=lambda x: (x["submission_date"], x["name"]), reverse=True)

@@ -1,9 +1,9 @@
-Hacking now causes more than four in five breaches of Americans' health records, up from one in 25 in 2010. This dataset lists every breach affecting 500 or more people that hospitals, insurers and their contractors have reported to the US Department of Health and Human Services since October 2009, 8,188 reports to 13 November 2026, with a yearly summary.
+Hacking now causes more than four in five breaches of Americans' health records, up from one in 25 in 2010. This dataset lists every breach affecting 500 or more people that hospitals, insurers and their contractors have reported to the US Department of Health and Human Services and that it has published, from October 2009 to 13 November 2026: 8,188 reports, with a yearly summary.
 
 ## What stands out
 
-- **The rise in breaches is all hacking.** Reports went from about 200 a year in 2010-2012 to 700-800 a year since 2021. Hacking reports rose from 8 in 2010 to more than 600 a year since 2023, while breaches from other causes (stolen laptops, lost files, staff looking where they shouldn't) fell from about 190 in 2010 to about 130 in 2024.
-- **2024 was the worst year by people affected.** Reports in 2024 covered about 290 million individuals, two thirds of them in one attack: the ransomware attack on Change Healthcare, a payments company, which affected 193 million. A person caught in several breaches is counted each time, so this is not a count of different people.
+- **The rise in breaches is all hacking.** Reports went from about 200 a year in 2010-2012 to roughly 700-800 a year since 2021. Hacking reports rose from 8 in 2010 to more than 600 a year since 2023, while breaches from other causes (stolen laptops, lost files, staff looking where they shouldn't) fell from about 190 in 2010 to about 130 in 2024.
+- **2024 was the worst year by people affected.** Reports in 2024 covered about 290 million individuals, two thirds of them in one attack: the ransomware attack on Change Healthcare, which processes insurance claims and payments, affecting 193 million. A person caught in several breaches is counted each time, so this is not a count of different people.
 - **The biggest breaches are recent.** Of the ten largest, eight were reported since 2019; the exceptions are Anthem (79 million, 2015) and Premera Blue Cross (11 million, 2015).
 
 ## Data
@@ -13,13 +13,13 @@ Hacking now causes more than four in five breaches of Americans' health records,
 
 ## Method
 
-The portal publishes two lists: breaches reported in the last 24 months that are still under investigation, and an archive of the rest. Both were downloaded with the portal's own CSV export and joined, so each report appears once. A report counts as hacking when its type of breach includes "Hacking/IT Incident" (86 reports list more than one type, 15 of them including hacking). Years are the year the breach was reported, which can be months after it happened. Counts of individuals are what the organisation reported, often an early estimate.
+The portal publishes two lists: cases still under investigation (the portal says these are reports from the last 24 months, though a few are older) and an archive of the rest. Both were downloaded with the portal's own CSV export and joined; no report appears in both. The portal has no report numbers, and three identical rows for McEwen & Associates (21 August 2025, 500 people) are kept as published. A report counts as hacking when its type of breach includes "Hacking/IT Incident" (86 reports list more than one type, 15 of them including hacking). Years are the year the breach was reported, which can be months after it happened. Counts of individuals are what the organisation reported, often an early estimate; yearly totals add up the known counts (one report has none). "Other causes" means every report not labelled as hacking, including 11 with an unknown or blank type. HHS publishes reports after checking them, so the latest weeks may be incomplete.
 
 ## Source and licence
 
 US Department of Health and Human Services, Office for Civil Rights, [Breach Portal: Notice to the Secretary of HHS Breach of Unsecured Protected Health Information](https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf), "Under Investigation" and "Archive" tabs, CSV export, retrieved 12 December 2026 (latest report 13 November 2026). The portal says: "As required by section 13402(e)(4) of the HITECH Act, the Secretary must post a list of breaches of unsecured protected health information affecting 500 or more individuals."
 
-The list is published by a US federal agency and is in the public domain as a work of the US government (`US-PD`); the portal states no other terms. Credit: US Department of Health and Human Services, Office for Civil Rights.
+The portal states no licence or terms. We treat the list as public domain (`US-PD`): it is compiled and published by a US federal agency, which makes it a work of the US government (17 U.S.C. 105), and it records facts reported to it. Credit: US Department of Health and Human Services, Office for Civil Rights.
 
 ## Upkeep
 
