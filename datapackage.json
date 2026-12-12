@@ -1,0 +1,254 @@
+{
+  "name": "us-health-data-breaches",
+  "title": "US Health Data Breaches",
+  "description": "Every breach of health records affecting 500 or more people reported to the US health department since 2009: 8,188 reports. Hacking caused 4% of reports in 2010 and more than 80% since 2023.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "health data breaches",
+    "HIPAA breaches",
+    "medical records breach",
+    "healthcare data breach statistics",
+    "healthcare ransomware attacks",
+    "hacking health data",
+    "HHS breach portal",
+    "Change Healthcare breach",
+    "breaches by year",
+    "individuals affected by data breaches"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Published by the US Department of Health and Human Services, Office for Civil Rights, under section 13402(e)(4) of the HITECH Act; a work of the US federal government (17 U.S.C. 105) listing facts reported to it. No terms are stated on the portal.",
+      "path": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Department of Health and Human Services, Office for Civil Rights, Breach Portal: Notice to the Secretary of HHS Breach of Unsecured Protected Health Information (Under Investigation and Archive tabs, CSV export)",
+      "path": "https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "by-year",
+      "path": "data/by-year.csv",
+      "title": "Breach reports and individuals affected by year, with the share caused by hacking",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the breach was reported to HHS (breach submission date). 2009 starts in October; 2026 runs to 13 November."
+          },
+          {
+            "name": "reports",
+            "type": "integer",
+            "description": "Breach reports submitted that year."
+          },
+          {
+            "name": "reports_hacking",
+            "type": "integer",
+            "description": "Reports whose type of breach includes Hacking/IT Incident (ransomware, phishing, intrusions)."
+          },
+          {
+            "name": "reports_other",
+            "type": "integer",
+            "description": "All other reports: unauthorised access or disclosure, theft, loss, improper disposal, other."
+          },
+          {
+            "name": "hacking_share_pct",
+            "type": "number",
+            "description": "Hacking reports as a percent of all reports that year."
+          },
+          {
+            "name": "individuals_affected",
+            "type": "integer",
+            "description": "Sum of individuals affected across that year's reports, as reported. A person caught in several breaches is counted each time."
+          },
+          {
+            "name": "individuals_affected_hacking",
+            "type": "integer",
+            "description": "The same sum for hacking reports only."
+          },
+          {
+            "name": "largest_breach",
+            "type": "string",
+            "description": "Organisation with the largest breach reported that year, as named on the portal (the portal cuts some long names short)."
+          },
+          {
+            "name": "largest_breach_individuals",
+            "type": "integer",
+            "description": "Individuals affected in that largest breach."
+          }
+        ]
+      }
+    },
+    {
+      "name": "breaches",
+      "path": "data/breaches.csv",
+      "title": "Every breach report, newest first",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "submission_date",
+            "type": "date",
+            "description": "Date the breach was reported to HHS (not the date it happened)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the covered entity (or business associate) that reported, as on the portal. Some long names are cut short by the portal."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "US state or territory, two-letter code. Blank for a few reports."
+          },
+          {
+            "name": "entity_type",
+            "type": "string",
+            "description": "Healthcare Provider, Health Plan, Business Associate or Healthcare Clearing House. Blank for 5 reports."
+          },
+          {
+            "name": "individuals_affected",
+            "type": "integer",
+            "description": "Individuals whose health information was affected, as reported (often an estimate, sometimes revised later). Blank for 1 report."
+          },
+          {
+            "name": "breach_type",
+            "type": "string",
+            "description": "Type of breach as reported: Hacking/IT Incident, Unauthorized Access/Disclosure, Theft, Loss, Improper Disposal, Other, or several of these separated by commas."
+          },
+          {
+            "name": "breach_location",
+            "type": "string",
+            "description": "Where the breached information was held, e.g. Network Server, Email, Paper/Films, Laptop; several separated by commas."
+          },
+          {
+            "name": "business_associate_present",
+            "type": "string",
+            "description": "Yes if a business associate (a contractor handling data for the covered entity) was involved.",
+            "constraints": {
+              "enum": [
+                "Yes",
+                "No"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "under investigation (reported within the last 24 months and still open at the Office for Civil Rights) or archived (closed, or older).",
+            "constraints": {
+              "enum": [
+                "under investigation",
+                "archived"
+              ]
+            }
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "The Office for Civil Rights' summary of the breach and its resolution. Blank for most reports still under investigation."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "hacking-share",
+      "title": "Hacking now causes more than four in five US health data breaches, up from one in 25 in 2010",
+      "description": "Breaches of health records affecting 500 or more people reported to the US health department each year. Red: hacking or IT incident; grey: all other causes (theft, loss, unauthorised access, improper disposal). 2026 runs to 13 November.",
+      "resourceName": "by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null,
+          "tickFormat": "d",
+          "ticks": [
+            2010,
+            2012,
+            2014,
+            2016,
+            2018,
+            2020,
+            2022,
+            2024,
+            2026
+          ]
+        },
+        "y": {
+          "grid": true,
+          "label": "Breaches reported"
+        },
+        "marks": [
+          {
+            "type": "barY",
+            "x": "year",
+            "y": "reports",
+            "fill": "#9ca3af"
+          },
+          {
+            "type": "barY",
+            "x": "year",
+            "y": "reports_hacking",
+            "fill": "#b91c1c"
+          },
+          {
+            "type": "ruleY",
+            "staticData": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2010,
+                "v": 800,
+                "label": "Hacking or IT incident"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fill": "#b91c1c",
+            "textAnchor": "start",
+            "fontSize": 13
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2010,
+                "v": 740,
+                "label": "Other causes"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fill": "#6b7280",
+            "textAnchor": "start",
+            "fontSize": 13
+          }
+        ]
+      }
+    }
+  ]
+}
